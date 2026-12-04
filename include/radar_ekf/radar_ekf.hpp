@@ -185,6 +185,10 @@ public:
     [[nodiscard]] const Covariance& covariance() const noexcept { return P_; }
     [[nodiscard]] double lastTimestamp() const noexcept { return last_timestamp_; }
 
+    /// Non-const access for trackers (JPDA, MHT)
+    [[nodiscard]] State& state() noexcept { return x_; }
+    [[nodiscard]] Covariance& covariance() noexcept { return P_; }
+
     /// Get Cartesian position
     [[nodiscard]] Eigen::Vector3d position() const noexcept { return x_.head<3>(); }
     /// Get Cartesian velocity
