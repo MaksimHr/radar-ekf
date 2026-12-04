@@ -54,3 +54,8 @@ enable_testing()
 add_executable(radar_ekf_test tests/test.cpp)
 target_link_libraries(radar_ekf_test PRIVATE radar_ekf)
 add_test(NAME radar_ekf_test COMMAND radar_ekf_test)
+
+# Extended tests (IMM, JPDA, MHT)
+add_executable(radar_ekf_test_extended tests/test_extended.cpp)
+target_link_libraries(radar_ekf_test_extended PRIVATE radar_ekf)
+add_test(NAME radar_ekf_test_extended COMMAND radar_ekf_test_extended)
