@@ -1,0 +1,1 @@
+gating.hpp - modular gating system
