@@ -1,1 +1,1 @@
-compare_stonesoup.py (fixed indentation)
+compare_stonesoup.py (fixed comparison script)
