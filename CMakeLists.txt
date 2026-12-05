@@ -27,6 +27,16 @@ if(NOT Eigen3_FOUND)
     endif()
 endif()
 
+# Fetch nlohmann_json
+include(FetchContent)
+FetchContent_Declare(
+    nlohmann_json
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG v3.11.2
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(nlohmann_json)
+
 add_library(radar_ekf STATIC
     src/radar_ekf.cpp
 )
@@ -48,6 +58,10 @@ install(DIRECTORY include/ DESTINATION include)
 # Examples
 add_executable(radar_ekf_example examples/example.cpp)
 target_link_libraries(radar_ekf_example PRIVATE radar_ekf)
+
+# CLI tool for comparison/integration
+add_executable(radar_ekf_cli examples/radar_ekf_cli.cpp)
+target_link_libraries(radar_ekf_cli PRIVATE radar_ekf nlohmann_json)
 
 # Tests
 enable_testing()
